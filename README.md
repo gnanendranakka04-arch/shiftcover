@@ -1,5 +1,7 @@
 # ShiftCover
 
+[![CI](https://github.com/gnanendranakka04-arch/shiftcover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gnanendranakka04-arch/shiftcover/actions/workflows/ci.yml)
+
 ShiftCover simulates break cover between carers. It works out which rooms each carer receives alerts for,
 and it never drops a room someone still needs. It is a portfolio project. Every person, room and unit in it
 is fictional. It sends no real alerts and uses no health data.
@@ -281,7 +283,7 @@ from this README with its own empty databases.
 | Android and iOS JavaScript export (`expo export`) | pass |
 | Emulator or simulator run | **not done** |
 | Real device run | **not done** |
-| GitHub Actions run | **pending**: the workflow is in `.github/workflows/ci.yml` but has not run on GitHub yet |
+| GitHub Actions run on `ubuntu-latest` ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)): clean install, PostgreSQL service, migrations and seed, every check above except device runs | **pass**: [CI #1](https://github.com/gnanendranakka04-arch/shiftcover/actions/runs/49129257630) on commit `cb42e18`, 2026-12-13, 3 min 56 s |
 
 ## Known limitations
 
