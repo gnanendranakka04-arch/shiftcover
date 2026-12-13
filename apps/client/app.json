@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "ShiftCover",
+    "slug": "shiftcover",
+    "scheme": "shiftcover",
+    "version": "0.1.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "dev.example.shiftcover"
+    },
+    "android": {
+      "package": "dev.example.shiftcover",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F5E52",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "ShiftCover demo",
+      "themeColor": "#0F5E52"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ]
+  }
+}

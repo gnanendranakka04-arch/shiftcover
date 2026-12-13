@@ -1,0 +1,28 @@
+{
+  "name": "@shiftcover/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../../.env --watch src/server.ts",
+    "start": "node --env-file-if-exists=../../.env src/server.ts",
+    "migrate": "node --env-file-if-exists=../../.env src/db/migrate-cli.ts",
+    "seed": "node --env-file-if-exists=../../.env src/db/seed-cli.ts",
+    "generate": "drizzle-kit generate",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --env-file-if-exists=../../.env --test --test-concurrency=1 \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@shiftcover/domain": "*",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.9",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11"
+  }
+}

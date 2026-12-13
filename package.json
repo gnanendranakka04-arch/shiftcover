@@ -1,0 +1,52 @@
+{
+  "name": "shiftcover",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portfolio simulation of break cover between carers, with a server-checked handover preview.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0 <25"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "e2e"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d --wait postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run migrate -w @shiftcover/api",
+    "db:seed": "npm run seed -w @shiftcover/api",
+    "db:generate": "npm run generate -w @shiftcover/api",
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm run dev -w @shiftcover/api\" \"npm run web -w @shiftcover/client\"",
+    "dev:api": "npm run dev -w @shiftcover/api",
+    "dev:web": "npm run web -w @shiftcover/client",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test:domain": "npm run test -w @shiftcover/domain",
+    "test:client": "npm run test -w @shiftcover/client",
+    "test:api": "npm run test -w @shiftcover/api",
+    "test:e2e": "npm run test -w @shiftcover/e2e",
+    "screenshots": "npm run screenshots -w @shiftcover/e2e",
+    "build:web": "npm run build:web -w @shiftcover/client",
+    "check:native": "npm run check:native -w @shiftcover/client",
+    "verify": "npm run lint && npm run typecheck && npm run test:domain && npm run test:client && npm run test:api && npm run build:web && npm run test:e2e && npm run check:native"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.12"
+    },
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.13"
+    }
+  }
+}
